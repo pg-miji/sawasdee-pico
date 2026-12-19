@@ -16,6 +16,7 @@ import {
   ErrorReportRepository,
   ReportRepository,
 } from './services/db';
+import { INITIAL_LESSONS } from './services/curriculum';
 
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
@@ -92,6 +93,7 @@ export default function App() {
         setSettings(loadedSettings);
       } catch (e) {
         console.error('App initialization error:', e);
+        setLessons(INITIAL_LESSONS);
       } finally {
         setIsLoading(false);
       }
@@ -113,6 +115,11 @@ export default function App() {
           existingThemes: currentLessons.map((l) => l.theme),
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        showToast('AI 콘텐츠 생성은 서버 환경에서만 사용할 수 있습니다.', 'info');
+        return;
+      }
       const data = await res.json();
       if (!res.ok || !Array.isArray(data) || data.length === 0) {
         showToast(data.error || '추가 콘텐츠를 생성하지 못했습니다.', 'error');
@@ -138,7 +145,11 @@ export default function App() {
 
     if (remaining <= 7) {
       fetch('/api/health')
-        .then((r) => r.json())
+        .then((r) => {
+          const ct = r.headers.get('content-type') || '';
+          if (!r.ok || !ct.includes('application/json')) return null;
+          return r.json();
+        })
         .then((health) => {
           if (health?.hasGeminiKey) {
             handleExtendLessons(7);
@@ -235,6 +246,11 @@ export default function App() {
           gender: settings.gender,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        showToast('오류 신고가 로컬에 저장되었습니다. AI 자동 검수는 서버 환경에서 실행됩니다.', 'info');
+        return;
+      }
       const data = await res.json();
 
       if (res.ok && data.approved && data.revisedLesson) {

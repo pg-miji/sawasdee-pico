@@ -200,6 +200,11 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
           ...payload,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        onNotify('AI 음성 분석은 서버 환경에서만 사용할 수 있습니다.', 'info');
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         onNotify(data.error || 'AI 피드백 요청에 실패했습니다.', 'error');
@@ -341,9 +346,12 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ word, sentence: lesson.reading.text, gender }),
       });
-      const data = await res.json();
-      if (res.ok && data.meaning) {
-        setSelectedWord(data);
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json();
+        if (data.meaning) {
+          setSelectedWord(data);
+        }
       }
     } catch {
       // keep instant local dictionary view if offline

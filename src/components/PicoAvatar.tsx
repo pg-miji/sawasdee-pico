@@ -18,23 +18,25 @@ export type PicoMood =
   | 'celebrate'
   | 'stand';
 
+const PICO_ASSET_BASE = `${import.meta.env.BASE_URL}assets/pico/`;
+
 const PICO_IMAGE_MAP: Record<PicoMood, string> = {
-  normal: '/assets/pico/pico_normal_big.png',
-  curious: '/assets/pico/pico_curious_up.png',
-  sad: '/assets/pico/pico_sad.png',
-  happy: '/assets/pico/pico_happy_jump.png',
-  thumbsUp: '/assets/pico/pico_thumbs_up.png',
-  drink: '/assets/pico/pico_drink.png',
-  relax: '/assets/pico/pico_relax_music.png',
-  walk: '/assets/pico/pico_walk_bag.png',
-  peek: '/assets/pico/pico_peek_leaf.png',
-  sleep: '/assets/pico/pico_sleep.png',
-  think: '/assets/pico/pico_think.png',
-  grumpy: '/assets/pico/pico_grumpy.png',
-  cry: '/assets/pico/pico_cry.png',
-  love: '/assets/pico/pico_love.png',
-  celebrate: '/assets/pico/pico_celebrate.png',
-  stand: '/assets/pico/pico_stand.png',
+  normal: `${PICO_ASSET_BASE}pico_normal_big.png`,
+  curious: `${PICO_ASSET_BASE}pico_curious_up.png`,
+  sad: `${PICO_ASSET_BASE}pico_sad.png`,
+  happy: `${PICO_ASSET_BASE}pico_happy_jump.png`,
+  thumbsUp: `${PICO_ASSET_BASE}pico_thumbs_up.png`,
+  drink: `${PICO_ASSET_BASE}pico_drink.png`,
+  relax: `${PICO_ASSET_BASE}pico_relax_music.png`,
+  walk: `${PICO_ASSET_BASE}pico_walk_bag.png`,
+  peek: `${PICO_ASSET_BASE}pico_peek_leaf.png`,
+  sleep: `${PICO_ASSET_BASE}pico_sleep.png`,
+  think: `${PICO_ASSET_BASE}pico_think.png`,
+  grumpy: `${PICO_ASSET_BASE}pico_grumpy.png`,
+  cry: `${PICO_ASSET_BASE}pico_cry.png`,
+  love: `${PICO_ASSET_BASE}pico_love.png`,
+  celebrate: `${PICO_ASSET_BASE}pico_celebrate.png`,
+  stand: `${PICO_ASSET_BASE}pico_stand.png`,
 };
 
 interface PicoAvatarProps {

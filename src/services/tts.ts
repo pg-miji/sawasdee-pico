@@ -122,7 +122,7 @@ export async function playThaiAudio(
       body: JSON.stringify({ text: cleanText, gender, slow }),
     });
 
-    if (res.ok) {
+    if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
       const data = await res.json();
       if (data.audioBase64) {
         const mimeType = data.mimeType || 'audio/wav';
