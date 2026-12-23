@@ -461,12 +461,19 @@ app.post('/api/gemini/generate-culture', async (req, res) => {
     const start = Math.max(1, Number(startDay) || 31);
     const batchCount = Math.min(14, Math.max(1, Number(count) || 7));
 
-    const prompt = `한국인 태국어 입문자가 매일 하나씩 가볍게 읽을 수 있는 재미있는 태국 문화·에티켓·음식·여행·현지 뉘앙스 이야기를 ${batchCount}개 만들어주세요.
+    const prompt = `한국인 태국어 입문자가 매일 하나씩 가볍게 읽을 수 있는 재미있는 태국 이야기를 ${batchCount}개 만들어주세요.
 Day 번호는 ${start}부터 ${start + batchCount - 1}까지 순서대로 지정하세요.
+주제는 다음 카테고리를 골고루 섞어서 선정하세요:
+- 태국 엔터·팝컬처 (GMMTV, Tay, Sea, Emi, San 등 태국 드라마·배우·팬문화·팬미팅·예능에서 자주 듣는 표현과 매력 포인트)
+- 태국 내 인기 트렌드·핫한 카페·쇼핑 아이템·신상 감성 스팟
+- 실전 태국 여행 정보 (교통, 지역별 꿀팁, 숨은 동네, 맛집 주문법)
+- 전통 문화·에티켓·음식·현지 뉘앙스
+
 이미 존재하는 다음 제목들과 겹치지 않는 새로운 주제를 선정하세요:
 ${Array.isArray(existingTitles) ? existingTitles.slice(-40).join(', ') : ''}
 
-규칙:
+중요 규칙:
+- 확인되지 않은 가짜 뉴스, 루머, 허위 날짜·사건, 특정 배우의 사생활은 절대 지어내지 마세요. 실제로 널리 알려진 특징, 팬들이 자주 쓰는 태국어 리액션, 실제 여행·트렌드 팁만 담백하게 작성하세요.
 - 각 카드의 thaiPhrase, malePhrase, femalePhrase에는 순수 태국어만 적고 한글이나 로마자를 섞지 마세요.
 - malePhrase/femalePhrase는 실제 현지 어미(ครับ / ค่ะ·คะ)를 정확히 구분해 작성하세요.
 - summary는 1줄, story는 2~3문장, tip은 바로 써먹을 수 있는 실용 팁 1문장으로 친근하고 담백한 한국어로 작성하세요.
@@ -487,7 +494,7 @@ JSON 배열로 응답하세요.`;
                 day: { type: 'integer' },
                 category: {
                   type: 'string',
-                  enum: ['인사·예절', '음식·카페', '교통·여행', '생활·뉘앙스', '축제·문화'],
+                  enum: ['인사·예절', '음식·카페', '교통·여행', '생활·뉘앙스', '축제·문화', '엔터·트렌드'],
                 },
                 title: { type: 'string' },
                 summary: { type: 'string' },

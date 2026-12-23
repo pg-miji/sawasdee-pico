@@ -448,7 +448,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       ) : (
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E9DFCD] shadow-sm space-y-6 text-center">
           <div className="flex justify-center">
-            <PicoAvatar mood={score === questions.length ? 'celebrate' : 'thumbsUp'} size="lg" />
+            <PicoAvatar mood={score === questions.length ? 'happy' : 'thumbsUp'} size="lg" />
           </div>
 
           <div>

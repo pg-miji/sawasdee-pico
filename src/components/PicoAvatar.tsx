@@ -35,7 +35,7 @@ const PICO_IMAGE_MAP: Record<PicoMood, string> = {
   grumpy: `${PICO_ASSET_BASE}pico_grumpy.png`,
   cry: `${PICO_ASSET_BASE}pico_cry.png`,
   love: `${PICO_ASSET_BASE}pico_love.png`,
-  celebrate: `${PICO_ASSET_BASE}pico_celebrate.png`,
+  celebrate: `${PICO_ASSET_BASE}pico_happy_jump.png`,
   stand: `${PICO_ASSET_BASE}pico_stand.png`,
 };
 

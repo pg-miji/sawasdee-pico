@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Bookmark,
-  Sparkles,
   Lightbulb,
 } from 'lucide-react';
 import { playThaiAudio, stopActiveAudio } from '../services/tts';
@@ -17,7 +16,6 @@ interface CultureViewProps {
   cards: CultureCard[];
   settings: UserSettings;
   gender: SpeakerGender;
-  onExtendCards: (count?: number) => Promise<void>;
   onNotify: (message: string, type?: 'info' | 'success' | 'error') => void;
 }
 
@@ -40,7 +38,6 @@ export const CultureView: React.FC<CultureViewProps> = ({
   cards,
   settings,
   gender,
-  onExtendCards,
   onNotify,
 }) => {
   const rawTodayDay = getTodayCultureDay(settings.startDate);
@@ -50,7 +47,6 @@ export const CultureView: React.FC<CultureViewProps> = ({
   const [selectedIndex, setSelectedIndex] = useState<number>(defaultIndex);
   const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
   const [playingKey, setPlayingKey] = useState<'normal' | 'slow' | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
     try {
       const raw = window.localStorage.getItem(BOOKMARKS_KEY);
@@ -107,15 +103,6 @@ export const CultureView: React.FC<CultureViewProps> = ({
     setPlayingKey(null);
     if (!result.ok && result.message) {
       onNotify(result.message, 'error');
-    }
-  };
-
-  const handleGenerateMore = async () => {
-    setIsGenerating(true);
-    try {
-      await onExtendCards(7);
-    } finally {
-      setIsGenerating(false);
     }
   };
 
@@ -189,24 +176,13 @@ export const CultureView: React.FC<CultureViewProps> = ({
       ) : (
         <>
           {hasReachedEnd && (
-            <div className="bg-[#E9DFCD]/70 border border-[#E9DFCD] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-0.5">
-                <p className="text-xs font-black text-[#365B45]">
-                  준비된 {cards.length}일치 이야기를 모두 열람했어요!
-                </p>
-                <p className="text-[11px] font-semibold text-[#292923]/75">
-                  서버 환경(AI Studio)에서는 아래 버튼으로 새 7일치 이야기를 계속 추가할 수 있습니다.
-                </p>
-              </div>
-              <button
-                type="button"
-                disabled={isGenerating}
-                onClick={handleGenerateMore}
-                className="px-4 py-2.5 min-h-[42px] bg-[#E8753D] text-white text-xs font-extrabold rounded-xl shrink-0 inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
-              >
-                {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                <span>새 7일치 추가</span>
-              </button>
+            <div className="bg-[#E9DFCD]/70 border border-[#E9DFCD] rounded-2xl p-4 space-y-0.5">
+              <p className="text-xs font-black text-[#365B45]">
+                준비된 {cards.length}일치 이야기를 모두 열람했어요!
+              </p>
+              <p className="text-[11px] font-semibold text-[#292923]/75">
+                새로운 이야기가 추가되면 이어서 볼 수 있어요.
+              </p>
             </div>
           )}
 
@@ -326,27 +302,6 @@ export const CultureView: React.FC<CultureViewProps> = ({
               </div>
             </article>
           )}
-
-          {/* Extend More Culture Stories Action */}
-          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#E9DFCD] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <p className="text-xs font-extrabold text-[#292923]">
-                새로운 태국 문화 이야기 더 채우기
-              </p>
-              <p className="text-[11px] font-semibold text-[#292923]/65">
-                AI 서버 연결 시 다음 7일치 새로운 이야기가 자동으로 이어서 생성됩니다.
-              </p>
-            </div>
-            <button
-              type="button"
-              disabled={isGenerating}
-              onClick={handleGenerateMore}
-              className="px-4 py-2.5 min-h-[44px] bg-[#F7F3E9] border border-[#E8753D] text-[#E8753D] hover:bg-[#E8753D] hover:text-white text-xs font-extrabold rounded-2xl transition-colors inline-flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-60"
-            >
-              {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              <span>{isGenerating ? '생성 중...' : '7일치 더 만들기'}</span>
-            </button>
-          </div>
         </>
       )}
     </div>

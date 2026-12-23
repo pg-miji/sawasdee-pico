@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, onOpe
               currentTab === 'home' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
             }`}
           >
-            학습 홈
+            홈
           </button>
           <button
             type="button"
@@ -47,21 +47,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, onOpe
           </button>
           <button
             type="button"
-            onClick={() => setCurrentTab('calendar')}
-            className={`hover:text-[#365B45] transition-colors whitespace-nowrap py-1 ${
-              currentTab === 'calendar' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
-            }`}
-          >
-            캘린더
-          </button>
-          <button
-            type="button"
             onClick={() => setCurrentTab('quiz')}
             className={`hover:text-[#365B45] transition-colors whitespace-nowrap py-1 ${
               currentTab === 'quiz' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
             }`}
           >
             퀴즈
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentTab('calendar')}
+            className={`hover:text-[#365B45] transition-colors whitespace-nowrap py-1 ${
+              currentTab === 'calendar' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
+            }`}
+          >
+            캘린더
           </button>
           <button
             type="button"

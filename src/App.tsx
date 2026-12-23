@@ -507,7 +507,6 @@ export default function App() {
             cards={cultureCards}
             settings={settings}
             gender={settings.gender}
-            onExtendCards={handleExtendCultureCards}
             onNotify={showToast}
           />
         )}

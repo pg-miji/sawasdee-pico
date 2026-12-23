@@ -8,10 +8,10 @@ interface BottomNavProps {
 
 export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, setCurrentTab }) => {
   const tabs = [
-    { id: 'home', label: '학습 홈', icon: Home },
+    { id: 'home', label: '홈', icon: Home },
     { id: 'culture', label: '문화', icon: Compass },
-    { id: 'calendar', label: '캘린더', icon: Calendar },
     { id: 'quiz', label: '퀴즈', icon: Award },
+    { id: 'calendar', label: '캘린더', icon: Calendar },
     { id: 'report', label: '리포트', icon: BarChart2 },
   ];
 

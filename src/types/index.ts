@@ -135,7 +135,13 @@ export interface BackupData {
   errorReports: ContentErrorReport[];
 }
 
-export type CultureCategory = '인사·예절' | '음식·카페' | '교통·여행' | '생활·뉘앙스' | '축제·문화';
+export type CultureCategory =
+  | '인사·예절'
+  | '음식·카페'
+  | '교통·여행'
+  | '생활·뉘앙스'
+  | '축제·문화'
+  | '엔터·트렌드';
 
 export interface CultureCard {
   id: string;

@@ -191,14 +191,20 @@ Day 번호는 ${startDay}부터 ${startDay + BATCH_SIZE - 1}까지 순서대로 
 
     console.log(`오늘의 문화 부족 감지 -> Day ${startDay}~${startDay + BATCH_SIZE - 1} 생성 시작...`);
 
-    const culturePrompt = `한국인 태국어 입문자가 매일 하나씩 가볍게 읽을 수 있는 재미있는 태국 문화·예절·음식·여행·현지 뉘앙스 이야기를 ${BATCH_SIZE}개 만들어 JSON 배열로 응답하세요.
+    const culturePrompt = `한국인 태국어 입문자가 매일 하나씩 가볍게 읽을 수 있는 재미있는 태국 이야기를 ${BATCH_SIZE}개 만들어 JSON 배열로 응답하세요.
 Day 번호는 ${startDay}부터 ${startDay + BATCH_SIZE - 1}까지 순서대로 지정하세요.
+주제는 다음 카테고리를 골고루 섞어서 선정하세요:
+- 태국 엔터·팝컬처 (GMMTV, Tay, Sea, Emi, San 등 태국 드라마·배우·팬문화·팬미팅·예능에서 자주 듣는 표현과 매력 포인트)
+- 태국 내 인기 트렌드·핫한 카페·쇼핑 아이템·신상 감성 스팟
+- 실전 태국 여행 정보 (교통, 지역별 꿀팁, 숨은 동네, 맛집 주문법)
+- 전통 문화·에티켓·음식·현지 뉘앙스
+
 다음 기존 제목들과 겹치지 않는 새로운 주제를 선정하세요: ${existingTitles.join(', ')}
 
 각 배열 요소는 반드시 아래 구조를 따르세요:
 {
   "day": 정수,
-  "category": "인사·예절|음식·카페|교통·여행|생활·뉘앙스|축제·문화 중 하나",
+  "category": "인사·예절|음식·카페|교통·여행|생활·뉘앙스|축제·문화|엔터·트렌드 중 하나",
   "title": "제목",
   "summary": "1줄 요약",
   "story": "2~3문장 재미있는 이야기",
@@ -211,7 +217,9 @@ Day 번호는 ${startDay}부터 ${startDay + BATCH_SIZE - 1}까지 순서대로 
   "maleKoreanPronunciation": "남성 한글 발음",
   "femaleKoreanPronunciation": "여성 한글 발음"
 }
-규칙: 태국어 필드에는 절대 한글/로마자를 섞지 마세요.`;
+규칙:
+- 확인되지 않은 가짜 뉴스, 루머, 허위 날짜·사건, 특정 배우의 사생활은 절대 지어내지 마세요. 실제로 널리 알려진 특징, 팬들이 자주 쓰는 태국어 리액션, 실제 여행·트렌드 팁만 담백하게 작성하세요.
+- 태국어 필드에는 절대 한글/로마자를 섞지 마세요.`;
 
     const rawCulture = await callGeminiJson(culturePrompt);
     if (!Array.isArray(rawCulture) || rawCulture.length === 0) {
