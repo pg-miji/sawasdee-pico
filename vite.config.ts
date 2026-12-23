@@ -18,7 +18,7 @@ export default defineConfig(() => {
           id: './',
           name: 'SAWASDEE PICO',
           short_name: 'SAWASDEE',
-          description: 'Learn Thai, Live Thai — 매일 15분 태국어 학습 웹 애플리케이션',
+          description: 'Learn Thai, Live Thai — 매일 야금야금 태국어 학습 웹 애플리케이션',
           theme_color: '#365B45',
           background_color: '#F7F3E9',
           display: 'standalone',

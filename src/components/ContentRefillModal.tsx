@@ -72,7 +72,7 @@ export const ContentRefillModal: React.FC<ContentRefillModalProps> = ({
         {hasAiBackend ? (
           <>
             <p className="text-xs text-[#292923]/80 font-medium leading-relaxed break-keep">
-              부족한 영역의 새로운 7일치 콘텐츠를 한 번에 이어서 생성할 수 있어요.
+              부족한 챕터의 새로운 7일치 콘텐츠를 한 번에 생성할 수 있어요.
             </p>
             <button
               type="button"

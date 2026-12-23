@@ -85,7 +85,7 @@ export const ErrorModal: React.FC<ErrorModalProps> = ({
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="수정이나 확인이 필요한 부분을 남겨주시면 AI가 전체 3영역을 검수합니다."
+              placeholder="수정이나 확인이 필요한 부분을 남겨주시면 AI가 전체 3챕터를 검수합니다."
               rows={3}
               className="w-full px-3 py-3 rounded-2xl border border-[#E9DFCD] bg-[#F7F3E9] text-xs font-bold text-[#292923]"
             />

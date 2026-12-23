@@ -628,7 +628,7 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
               }`}
             >
               <CheckCircle className="w-5 h-5" />
-              {speakingDone ? '회화 영역 완료됨 (읽기로 이동)' : '회화 영역 완료하기'}
+              {speakingDone ? '회화 챕터 완료됨 (읽기로 이동)' : '회화 챕터 완료하기'}
             </button>
 
             {speakingDone && nextSpeakingCandidate && (
@@ -1034,7 +1034,7 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
               }`}
             >
               <CheckCircle className="w-5 h-5" />
-              {readingDone ? '읽기 영역 완료됨 (듣기로 이동)' : '읽기 영역 완료하기'}
+              {readingDone ? '읽기 챕터 완료됨 (듣기로 이동)' : '읽기 챕터 완료하기'}
             </button>
 
             {readingDone && nextReadingCandidate && (

@@ -162,7 +162,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
         ['오늘의 학습 완료', `${stats.totalCompletedDays}일`],
         ['실제 누적 학습 시간', `${stats.totalStudyMinutes}분`],
         ['퀴즈 평균 점수', `${stats.avgQuizScore}점 (${stats.totalQuizzes}회)`],
-        ['영역 완료 (회/독/듣)', `${stats.speakingCompletedCount} / ${stats.readingCompletedCount} / ${stats.listeningCompletedCount}`],
+        ['챕터 완료 (회/독/듣)', `${stats.speakingCompletedCount} / ${stats.readingCompletedCount} / ${stats.listeningCompletedCount}`],
         ['추가 자율 학습', `${stats.extraCount}회`],
       ];
 
@@ -198,7 +198,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
       // Footer
       ctx.fillStyle = 'rgba(233, 223, 205, 0.72)';
       ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('#SAWASDEE_PICO  #매일15분태국어  #1년완성태국어', 96, 1254);
+      ctx.fillText('#SAWASDEE_PICO  #매일야금야금태국어', 96, 1254);
 
       const pngUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a');
@@ -209,7 +209,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
       a.remove();
 
       confetti({ particleCount: 55, spread: 55 });
-      onNotify('1080×1350px 4:5 리포트 이미지가 저장되었습니다!', 'success');
+      onNotify('리포트 이미지가 저장되었습니다!', 'success');
     } catch {
       onNotify('리포트 이미지 생성 중 오류가 발생했습니다.', 'error');
     } finally {
@@ -240,7 +240,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
             className="px-3.5 py-2.5 min-h-[40px] bg-[#E8753D] hover:bg-[#d4662f] text-white text-xs font-extrabold rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0 disabled:opacity-60"
           >
             {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-            PNG 이미지 저장 (1080×1350)
+            리포트 이미지 저장
           </button>
         </div>
 
@@ -312,7 +312,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
           </div>
 
           <div className="text-center text-[10px] text-white/65 font-bold">
-            #SAWASDEE_PICO #태국어스터디 #1년완성태국어
+            #SAWASDEE_PICO #태국어스터디
           </div>
         </div>
       </div>
@@ -338,7 +338,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
           <span className="text-xl font-black text-[#365B45] mt-0.5 block">{stats.totalQuizzes}회</span>
         </div>
         <div className="bg-white p-3.5 rounded-2xl border border-[#E9DFCD] shadow-xs">
-          <span className="text-[11px] text-[#292923]/70 block font-extrabold">영역 완료 (회/독/듣)</span>
+          <span className="text-[11px] text-[#292923]/70 block font-extrabold">챕터 완료 (회/독/듣)</span>
           <span className="text-sm font-black text-[#292923] mt-1.5 block">
             {stats.speakingCompletedCount} / {stats.readingCompletedCount} / {stats.listeningCompletedCount}
           </span>

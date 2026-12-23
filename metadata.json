@@ -1,6 +1,6 @@
 {
   "name": "SAWASDEE PICO",
-  "description": "Learn Thai, Live Thai — 1년 완성 태국어 학습 웹 애플리케이션",
+  "description": "Learn Thai, Live Thai — 개인용 태국어 학습 웹 애플리케이션",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

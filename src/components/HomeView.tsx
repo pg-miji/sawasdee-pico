@@ -151,11 +151,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       picoMood = 'happy';
     } else if (isPast6PM) {
       picoMoodMessage = '오늘의 학습이 아직 남아 있어요';
-      picoMoodSub = '오후 6시가 지났어요. 남은 영역을 가볍게 마무리해볼까요?';
+      picoMoodSub = '오후 6시가 지났어요. 남은 챕터를 가볍게 마무리해볼까요?';
       picoMood = 'sad';
     } else {
       picoMoodMessage = '오늘도 같이 태국어 공부할까요?';
-      picoMoodSub = '회화, 읽기, 듣기 중 편한 영역부터 시작해보세요.';
+      picoMoodSub = '회화, 읽기, 듣기 중 부담 없는 챕터부터 시작해보세요.';
       picoMood = 'curious';
     }
   }
@@ -350,7 +350,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-xs font-black text-[#365B45] tracking-wide">
               {isSameDayAcrossAreas
                 ? `오늘의 학습 · Day ${currentLesson.day}`
-                : '오늘의 학습 · 영역별 이어하기'}
+                : '오늘의 학습 · 챕터별 이어하기'}
             </span>
             <button
               type="button"
