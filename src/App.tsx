@@ -31,7 +31,6 @@ import { ReportView } from './components/ReportView';
 import { SettingsView } from './components/SettingsView';
 import { ErrorModal } from './components/ErrorModal';
 import { ContentRefillModal } from './components/ContentRefillModal';
-import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { OfflineBanner } from './components/OfflineBanner';
 import { PicoAvatar } from './components/PicoAvatar';
 
@@ -576,7 +575,6 @@ export default function App() {
       </main>
 
       <BottomNav currentTab={currentTab} setCurrentTab={setCurrentTab} />
-      <PWAInstallPrompt />
 
       <ContentRefillModal
         isOpen={isRefillModalOpen}
