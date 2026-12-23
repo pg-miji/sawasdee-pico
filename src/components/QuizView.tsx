@@ -296,7 +296,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               아직 완료한 데일리 학습이 없어요
             </h2>
             <p className="text-xs sm:text-sm text-[#292923]/75 font-semibold leading-relaxed max-w-md mx-auto break-keep">
-              퀴즈는 실제로 학습을 완료한 날짜의 표현만 복습할 수 있도록 설계되어 있어요. 먼저 Day 1의 회화·읽기·듣기를 완료하면 퀴즈가 열립니다!
+              퀴즈는 학습을 완료한 표현만 복습할 수 있도록 설계되어 있어요.<br/>Day 1의 회화·읽기·듣기를 완료하면 퀴즈가 열립니다!
             </p>
           </div>
           <button

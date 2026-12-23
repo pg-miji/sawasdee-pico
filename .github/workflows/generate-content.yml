@@ -1,0 +1,97 @@
+name: Auto-Generate Content When Low
+
+on:
+  schedule:
+    # 매일 한국시간(KST) 오전 3시 실행 (부족할 때만 생성)
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+    inputs:
+      force_generate:
+        description: '잔여 일수와 무관하게 강제로 7일치 생성'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  check-and-generate:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check inventory and generate missing content
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STUDY_START_DATE: '2026-12-19'
+          FORCE_GENERATE: ${{ github.event.inputs.force_generate || 'false' }}
+        run: node scripts/generate-content.mjs
+
+      - name: Commit generated content if updated
+        id: commit
+        run: |
+          if git diff --quiet public/generated/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "변경된 생성 파일이 없습니다."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/generated/lessons.json public/generated/culture.json
+            git commit -m "chore: auto-generate missing Thai lessons and culture cards"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  rebuild-and-deploy:
+    needs: check-and-generate
+    if: needs.check-and-generate.outputs.changed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout updated repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build static site
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

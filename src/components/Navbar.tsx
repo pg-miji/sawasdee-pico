@@ -38,6 +38,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, onOpe
           </button>
           <button
             type="button"
+            onClick={() => setCurrentTab('culture')}
+            className={`hover:text-[#365B45] transition-colors whitespace-nowrap py-1 ${
+              currentTab === 'culture' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
+            }`}
+          >
+            문화
+          </button>
+          <button
+            type="button"
             onClick={() => setCurrentTab('calendar')}
             className={`hover:text-[#365B45] transition-colors whitespace-nowrap py-1 ${
               currentTab === 'calendar' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
@@ -61,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, onOpe
               currentTab === 'report' ? 'text-[#365B45] font-bold border-b-2 border-[#365B45]' : ''
             }`}
           >
-            월간 리포트
+            리포트
           </button>
         </nav>
 
@@ -71,7 +80,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, onOpe
             type="button"
             onClick={onOpenSettings}
             aria-label="설정"
-            className="px-3 py-2 min-h-[44px] rounded-xl bg-[#E9DFCD] text-[#292923] hover:bg-[#dcd1bd] transition-colors font-bold flex items-center gap-1.5 text-xs shadow-xs whitespace-nowrap"
+            className={`px-3 py-2 min-h-[44px] rounded-xl transition-colors font-bold flex items-center gap-1.5 text-xs shadow-xs whitespace-nowrap ${
+              currentTab === 'settings'
+                ? 'bg-[#365B45] text-white'
+                : 'bg-[#E9DFCD] text-[#292923] hover:bg-[#dcd1bd]'
+            }`}
           >
             <Settings className="w-4 h-4" />
             <span>설정</span>

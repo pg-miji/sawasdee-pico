@@ -452,6 +452,91 @@ app.post('/api/gemini/generate-content', async (req, res) => {
   }
 });
 
+// 4b. Generate New Daily Thai Culture Cards (7-day batch refill)
+app.post('/api/gemini/generate-culture', async (req, res) => {
+  if (!requireGeminiKey(res)) return;
+
+  try {
+    const { startDay = 31, count = 7, existingTitles = [] } = req.body || {};
+    const start = Math.max(1, Number(startDay) || 31);
+    const batchCount = Math.min(14, Math.max(1, Number(count) || 7));
+
+    const prompt = `한국인 태국어 입문자가 매일 하나씩 가볍게 읽을 수 있는 재미있는 태국 문화·에티켓·음식·여행·현지 뉘앙스 이야기를 ${batchCount}개 만들어주세요.
+Day 번호는 ${start}부터 ${start + batchCount - 1}까지 순서대로 지정하세요.
+이미 존재하는 다음 제목들과 겹치지 않는 새로운 주제를 선정하세요:
+${Array.isArray(existingTitles) ? existingTitles.slice(-40).join(', ') : ''}
+
+규칙:
+- 각 카드의 thaiPhrase, malePhrase, femalePhrase에는 순수 태국어만 적고 한글이나 로마자를 섞지 마세요.
+- malePhrase/femalePhrase는 실제 현지 어미(ครับ / ค่ะ·คะ)를 정확히 구분해 작성하세요.
+- summary는 1줄, story는 2~3문장, tip은 바로 써먹을 수 있는 실용 팁 1문장으로 친근하고 담백한 한국어로 작성하세요.
+JSON 배열로 응답하세요.`;
+
+    const interaction = await withRetry(() =>
+      ai.interactions.create({
+        model: 'gemini-3.5-flash-lite',
+        input: prompt,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                day: { type: 'integer' },
+                category: {
+                  type: 'string',
+                  enum: ['인사·예절', '음식·카페', '교통·여행', '생활·뉘앙스', '축제·문화'],
+                },
+                title: { type: 'string' },
+                summary: { type: 'string' },
+                story: { type: 'string' },
+                tip: { type: 'string' },
+                thaiPhrase: { type: 'string' },
+                koreanPronunciation: { type: 'string' },
+                meaning: { type: 'string' },
+                malePhrase: { type: 'string' },
+                femalePhrase: { type: 'string' },
+                maleKoreanPronunciation: { type: 'string' },
+                femaleKoreanPronunciation: { type: 'string' },
+              },
+              required: [
+                'day',
+                'category',
+                'title',
+                'summary',
+                'story',
+                'tip',
+                'thaiPhrase',
+                'koreanPronunciation',
+                'meaning',
+                'malePhrase',
+                'femalePhrase',
+                'maleKoreanPronunciation',
+                'femaleKoreanPronunciation',
+              ],
+            },
+          },
+        },
+      })
+    );
+
+    const rawCards = JSON.parse(interaction.output_text?.trim() || '[]');
+    const sanitized = (Array.isArray(rawCards) ? rawCards : []).map((c: any, idx: number) => ({
+      ...c,
+      id: `culture-${start + idx}`,
+      day: start + idx,
+    }));
+
+    res.json(sanitized);
+  } catch (error: any) {
+    const classified = classifyGeminiError(error);
+    console.error('Gemini Culture Generation Error:', error);
+    res.status(classified.status).json({ error: classified.message, code: classified.code });
+  }
+});
+
 // 5. Error Report AI Review + Quality Check
 app.post('/api/gemini/review-report', async (req, res) => {
   if (!requireGeminiKey(res)) return;

@@ -134,3 +134,23 @@ export interface BackupData {
   customLessons: OneDayLesson[];
   errorReports: ContentErrorReport[];
 }
+
+export type CultureCategory = '인사·예절' | '음식·카페' | '교통·여행' | '생활·뉘앙스' | '축제·문화';
+
+export interface CultureCard {
+  id: string;
+  day: number;
+  category: CultureCategory;
+  title: string;
+  summary: string;
+  story: string;
+  tip: string;
+  thaiPhrase: string;
+  koreanPronunciation: string;
+  meaning: string;
+  malePhrase?: string;
+  femalePhrase?: string;
+  maleKoreanPronunciation?: string;
+  femaleKoreanPronunciation?: string;
+}
+

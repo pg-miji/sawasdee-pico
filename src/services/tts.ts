@@ -25,6 +25,11 @@ function playDataUrl(dataUrl: string, playbackRate = 1.0): Promise<void> {
     stopActiveAudio();
     const audio = new Audio(dataUrl);
     audio.playbackRate = playbackRate;
+    if ('preservesPitch' in audio) {
+      audio.preservesPitch = true;
+    } else if ('webkitPreservesPitch' in audio) {
+      (audio as unknown as { webkitPreservesPitch: boolean }).webkitPreservesPitch = true;
+    }
     currentAudioElement = audio;
     audio.onended = () => {
       if (currentAudioElement === audio) currentAudioElement = null;
@@ -64,7 +69,7 @@ function playBrowserSpeech(text: string, slow: boolean): Promise<boolean> {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.voice = thaiVoice;
       utterance.lang = 'th-TH';
-      utterance.rate = slow ? 0.72 : 0.92;
+      utterance.rate = slow ? 0.55 : 1.0;
       utterance.onend = () => resolve(true);
       utterance.onerror = () => resolve(false);
       window.speechSynthesis.speak(utterance);
@@ -108,7 +113,7 @@ export async function playThaiAudio(
 
   if (cachedDataUrl) {
     try {
-      await playDataUrl(cachedDataUrl, slow ? 0.85 : 1.0);
+      await playDataUrl(cachedDataUrl, slow ? 0.65 : 1.0);
       return { ok: true, source: 'ai' };
     } catch {
       audioMemoryCache.delete(cacheKey);
@@ -128,7 +133,7 @@ export async function playThaiAudio(
         const mimeType = data.mimeType || 'audio/wav';
         const dataUrl = `data:${mimeType};base64,${data.audioBase64}`;
         audioMemoryCache.set(cacheKey, dataUrl);
-        await playDataUrl(dataUrl, slow ? 0.88 : 1.0);
+        await playDataUrl(dataUrl, slow ? 0.65 : 1.0);
         return { ok: true, source: 'ai' };
       }
     }

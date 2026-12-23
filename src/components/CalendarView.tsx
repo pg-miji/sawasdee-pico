@@ -78,14 +78,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     setIsEditingStart(false);
   };
 
-  const getDayNumberForDate = (d: number): number | null => {
-    const targetDate = new Date(year, month, d);
-    if (targetDate < startDateObj || targetDate > today) return null;
-    const diffTime = targetDate.getTime() - startDateObj.getTime();
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
-    return diffDays > 0 ? diffDays : null;
-  };
-
   return (
     <div className="space-y-5 pb-28 max-w-full overflow-x-hidden">
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E9DFCD] shadow-xs space-y-4">
@@ -181,7 +173,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             const dayNum = i + 1;
             const targetDate = new Date(year, month, dayNum);
             const dateKey = toLocalDateKey(targetDate);
-            const correspondingLessonDay = getDayNumberForDate(dayNum);
             const isCompleted = completedDateKeys.has(dateKey);
             const extraCount = extraCountByDate[dateKey] || 0;
             const isFuture = targetDate > today;
@@ -200,17 +191,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 className={`h-14 sm:h-16 rounded-xl sm:rounded-2xl border flex flex-col items-center justify-center p-1 relative transition-all min-w-0 ${cellBg}`}
               >
                 <span className="text-xs font-extrabold leading-none">{dayNum}</span>
-                {isCompleted ? (
+                {isCompleted && (
                   <span className="text-[9px] sm:text-[10px] bg-white/20 px-1 py-0.5 rounded mt-1 font-extrabold leading-none">
                     완료
                   </span>
-                ) : (
-                  correspondingLessonDay !== null &&
-                  !isFuture && (
-                    <span className="text-[9px] opacity-70 mt-1 font-bold leading-none">
-                      D{correspondingLessonDay}
-                    </span>
-                  )
                 )}
                 {extraCount > 0 && (
                   <span
